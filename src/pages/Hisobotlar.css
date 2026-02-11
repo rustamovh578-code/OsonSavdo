@@ -1,0 +1,410 @@
+.hisobot {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hisobot-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.hisobot-stat {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-xl);
+    padding: var(--space-5);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    box-shadow: var(--shadow-card);
+    animation: fadeInUp 0.3s ease-out both;
+}
+
+.hisobot-stat:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.hisobot-stat:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.hisobot-stat:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.hisobot-stat:nth-child(4) {
+    animation-delay: 0.2s;
+}
+
+.hisobot-stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.hisobot-stat-revenue .hisobot-stat-icon {
+    background: var(--primary-50);
+    color: var(--primary-600);
+}
+
+.hisobot-stat-profit .hisobot-stat-icon {
+    background: var(--success-50);
+    color: var(--success-600);
+}
+
+.hisobot-stat-count .hisobot-stat-icon {
+    background: var(--warning-50);
+    color: var(--warning-600);
+}
+
+.hisobot-stat-avg .hisobot-stat-icon {
+    background: rgba(139, 92, 246, 0.1);
+    color: #8b5cf6;
+}
+
+[data-theme="dark"] .hisobot-stat-revenue .hisobot-stat-icon {
+    background: rgba(99, 102, 241, 0.15);
+    color: var(--primary-400);
+}
+
+[data-theme="dark"] .hisobot-stat-profit .hisobot-stat-icon {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--success-500);
+}
+
+[data-theme="dark"] .hisobot-stat-count .hisobot-stat-icon {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--warning-500);
+}
+
+[data-theme="dark"] .hisobot-stat-avg .hisobot-stat-icon {
+    background: rgba(139, 92, 246, 0.15);
+    color: #a78bfa;
+}
+
+.hisobot-stat-label {
+    display: block;
+    font-size: var(--font-xs);
+    color: var(--text-tertiary);
+    font-weight: var(--weight-medium);
+}
+
+.hisobot-stat-value {
+    display: block;
+    font-size: var(--font-xl);
+    font-weight: var(--weight-bold);
+    color: var(--text-primary);
+}
+
+/* Grid */
+.hisobot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+}
+
+.hisobot-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-xl);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-card);
+    animation: fadeInUp 0.4s ease-out both;
+}
+
+.hisobot-chart-section {
+    grid-column: 1 / -1;
+}
+
+.hisobot-section-title {
+    font-size: var(--font-md);
+    font-weight: var(--weight-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* ── Bar Chart ── */
+.hisobot-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-3);
+    height: 200px;
+    padding-top: var(--space-4);
+}
+
+.hisobot-chart-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+}
+
+.hisobot-chart-bar-wrap {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.hisobot-chart-bar {
+    width: 60%;
+    max-width: 60px;
+    min-height: 4px;
+    background: linear-gradient(180deg, var(--primary-400), var(--primary-600));
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    position: relative;
+    transition: height 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+}
+
+.hisobot-chart-bar:hover {
+    opacity: 0.85;
+}
+
+.hisobot-chart-bar-today {
+    background: linear-gradient(180deg, var(--success-400), var(--success-600));
+}
+
+.hisobot-chart-tooltip {
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 11px;
+    font-weight: var(--weight-semibold);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    pointer-events: none;
+}
+
+.hisobot-chart-bar:hover .hisobot-chart-tooltip {
+    opacity: 1;
+}
+
+.hisobot-chart-label {
+    font-size: var(--font-xs);
+    color: var(--text-tertiary);
+    margin-top: var(--space-2);
+    font-weight: var(--weight-medium);
+}
+
+.hisobot-chart-label-today {
+    color: var(--success-600);
+    font-weight: var(--weight-bold);
+}
+
+[data-theme="dark"] .hisobot-chart-label-today {
+    color: var(--success-500);
+}
+
+/* ── Payment Breakdown ── */
+.hisobot-payment-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.hisobot-payment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hisobot-payment-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-sm);
+    font-weight: var(--weight-medium);
+}
+
+.hisobot-payment-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.hisobot-payment-right {
+    text-align: right;
+}
+
+.hisobot-payment-amount {
+    display: block;
+    font-size: var(--font-sm);
+    font-weight: var(--weight-semibold);
+    margin-bottom: 4px;
+}
+
+.hisobot-mini-bar {
+    width: 120px;
+    height: 4px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.hisobot-mini-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.5s ease-out;
+}
+
+/* ── Top Products ── */
+.hisobot-top-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.hisobot-top-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.hisobot-top-rank {
+    font-size: var(--font-sm);
+    font-weight: var(--weight-bold);
+    color: var(--text-tertiary);
+    width: 28px;
+    flex-shrink: 0;
+}
+
+.hisobot-top-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.hisobot-top-name {
+    display: block;
+    font-size: var(--font-sm);
+    font-weight: var(--weight-medium);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hisobot-top-bar-wrap {
+    height: 4px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.hisobot-top-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-400), var(--primary-600));
+    border-radius: var(--radius-full);
+    transition: width 0.5s ease-out;
+}
+
+.hisobot-top-stats {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.hisobot-top-qty {
+    display: block;
+    font-size: var(--font-xs);
+    font-weight: var(--weight-semibold);
+    color: var(--text-primary);
+}
+
+.hisobot-top-revenue {
+    display: block;
+    font-size: 11px;
+    color: var(--text-tertiary);
+}
+
+/* ── Low Stock ── */
+.hisobot-low-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.hisobot-low-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    transition: background var(--transition-fast);
+}
+
+.hisobot-low-item:hover {
+    background: var(--bg-hover);
+}
+
+.hisobot-low-name {
+    font-size: var(--font-sm);
+    font-weight: var(--weight-medium);
+}
+
+.hisobot-low-qty {
+    font-size: var(--font-xs);
+    padding: 2px 10px;
+    border-radius: var(--radius-full);
+    font-weight: var(--weight-semibold);
+}
+
+.hisobot-low-critical {
+    background: var(--danger-50);
+    color: var(--danger-600);
+}
+
+.hisobot-low-warning {
+    background: var(--warning-50);
+    color: var(--warning-600);
+}
+
+[data-theme="dark"] .hisobot-low-critical {
+    background: rgba(244, 63, 94, 0.15);
+    color: var(--danger-500);
+}
+
+[data-theme="dark"] .hisobot-low-warning {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--warning-500);
+}
+
+.hisobot-empty {
+    text-align: center;
+    padding: var(--space-6);
+    color: var(--text-tertiary);
+    font-size: var(--font-sm);
+}
+
+@media (max-width: 768px) {
+    .hisobot-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hisobot-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .hisobot-stats {
+        grid-template-columns: 1fr;
+    }
+}

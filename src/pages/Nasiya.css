@@ -1,0 +1,495 @@
+.nasiya {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nasiya-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+
+.nasiya-stat {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-xl);
+    padding: var(--space-4) var(--space-5);
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    box-shadow: var(--shadow-card);
+    animation: fadeInUp 0.3s ease-out both;
+}
+
+.nasiya-stat:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.nasiya-stat:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.nasiya-stat:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.nasiya-stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.nasiya-stat-icon-primary {
+    background: var(--primary-50);
+    color: var(--primary-600);
+}
+
+.nasiya-stat-icon-warning {
+    background: var(--warning-50);
+    color: var(--warning-600);
+}
+
+.nasiya-stat-icon-danger {
+    background: var(--danger-50);
+    color: var(--danger-600);
+}
+
+[data-theme="dark"] .nasiya-stat-icon-primary {
+    background: rgba(99, 102, 241, 0.15);
+    color: var(--primary-400);
+}
+
+[data-theme="dark"] .nasiya-stat-icon-warning {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--warning-500);
+}
+
+[data-theme="dark"] .nasiya-stat-icon-danger {
+    background: rgba(244, 63, 94, 0.15);
+    color: var(--danger-500);
+}
+
+.nasiya-stat-value {
+    display: block;
+    font-size: var(--font-xl);
+    font-weight: var(--weight-bold);
+    color: var(--text-primary);
+}
+
+.nasiya-stat-label {
+    font-size: var(--font-xs);
+    color: var(--text-tertiary);
+}
+
+/* ── Content ── */
+.nasiya-content {
+    display: flex;
+    gap: var(--space-5);
+}
+
+.nasiya-list-panel {
+    flex: 1;
+    min-width: 0;
+}
+
+.nasiya-detail-panel {
+    flex: 1.5;
+    min-width: 0;
+}
+
+.nasiya-toolbar {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.nasiya-search {
+    position: relative;
+    flex: 1;
+}
+
+.nasiya-search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-tertiary);
+}
+
+.nasiya-search-input {
+    padding-left: 38px !important;
+}
+
+/* ── Customer Cards ── */
+.nasiya-customer-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.nasiya-customer-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-align: left;
+    width: 100%;
+}
+
+.nasiya-customer-card:hover {
+    border-color: var(--primary-300);
+    box-shadow: var(--shadow-md);
+}
+
+.nasiya-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--weight-bold);
+    font-size: var(--font-sm);
+    color: white;
+    flex-shrink: 0;
+}
+
+.nasiya-avatar-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.nasiya-avatar-warning {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+.nasiya-avatar-danger {
+    background: linear-gradient(135deg, #f43f5e, #e11d48);
+}
+
+.nasiya-customer-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.nasiya-customer-name {
+    display: block;
+    font-weight: var(--weight-semibold);
+    font-size: var(--font-sm);
+    color: var(--text-primary);
+}
+
+.nasiya-customer-phone {
+    display: block;
+    font-size: var(--font-xs);
+    color: var(--text-tertiary);
+}
+
+.nasiya-customer-right {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.nasiya-customer-amount {
+    display: block;
+    font-weight: var(--weight-bold);
+    font-size: var(--font-sm);
+    color: var(--danger-600);
+}
+
+.nasiya-paid {
+    color: var(--success-600) !important;
+}
+
+[data-theme="dark"] .nasiya-paid {
+    color: var(--success-500) !important;
+}
+
+[data-theme="dark"] .nasiya-customer-amount {
+    color: var(--danger-500);
+}
+
+.nasiya-overdue-badge {
+    display: block;
+    font-size: 11px;
+    color: var(--danger-500);
+    font-weight: var(--weight-medium);
+}
+
+.nasiya-chevron {
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+}
+
+/* ── Detail Panel ── */
+.nasiya-back-btn {
+    display: none;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-secondary);
+    font-size: var(--font-sm);
+    font-weight: var(--weight-medium);
+    margin-bottom: var(--space-4);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.nasiya-back-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.nasiya-detail-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+
+.nasiya-detail-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--weight-bold);
+    font-size: var(--font-xl);
+}
+
+.nasiya-detail-name {
+    font-size: var(--font-xl);
+    font-weight: var(--weight-bold);
+}
+
+.nasiya-detail-phone {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--text-secondary);
+    font-size: var(--font-sm);
+    margin-top: 2px;
+}
+
+.nasiya-detail-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+.nasiya-detail-stat {
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-3) var(--space-4);
+    text-align: center;
+}
+
+.nasiya-detail-stat-label {
+    display: block;
+    font-size: var(--font-xs);
+    color: var(--text-tertiary);
+    margin-bottom: 2px;
+}
+
+.nasiya-detail-stat-value {
+    font-size: var(--font-md);
+    font-weight: var(--weight-bold);
+    color: var(--text-primary);
+}
+
+.nasiya-remaining {
+    color: var(--danger-600) !important;
+}
+
+[data-theme="dark"] .nasiya-remaining {
+    color: var(--danger-500) !important;
+}
+
+.nasiya-timeline-title {
+    font-size: var(--font-md);
+    font-weight: var(--weight-semibold);
+    margin-bottom: var(--space-3);
+}
+
+/* ── Debt Cards ── */
+.nasiya-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.nasiya-debt-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-card);
+}
+
+.nasiya-debt-paid {
+    border-left: 3px solid var(--success-500);
+    opacity: 0.7;
+}
+
+.nasiya-debt-overdue {
+    border-left: 3px solid var(--danger-500);
+}
+
+.nasiya-debt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-3);
+}
+
+.nasiya-debt-amount {
+    font-weight: var(--weight-bold);
+    font-size: var(--font-md);
+    margin-right: var(--space-2);
+}
+
+.nasiya-debt-status {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    font-weight: var(--weight-semibold);
+}
+
+.status-paid {
+    background: var(--success-50);
+    color: var(--success-700);
+}
+
+.status-overdue {
+    background: var(--danger-50);
+    color: var(--danger-600);
+}
+
+.status-pending {
+    background: var(--warning-50);
+    color: var(--warning-600);
+}
+
+[data-theme="dark"] .status-paid {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--success-500);
+}
+
+[data-theme="dark"] .status-overdue {
+    background: rgba(244, 63, 94, 0.15);
+    color: var(--danger-500);
+}
+
+[data-theme="dark"] .status-pending {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--warning-500);
+}
+
+.nasiya-debt-date {
+    font-size: var(--font-xs);
+    color: var(--text-tertiary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ── Progress Bar ── */
+.nasiya-debt-progress {
+    margin-bottom: var(--space-3);
+}
+
+.nasiya-progress-bar {
+    height: 6px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.nasiya-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--success-500), var(--success-600));
+    border-radius: var(--radius-full);
+    transition: width var(--transition-slow);
+}
+
+.nasiya-progress-text {
+    font-size: var(--font-xs);
+    color: var(--text-tertiary);
+}
+
+.nasiya-debt-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--font-xs);
+    color: var(--text-secondary);
+}
+
+/* ── Payments ── */
+.nasiya-payments {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-secondary);
+}
+
+.nasiya-payments-title {
+    font-size: var(--font-xs);
+    color: var(--text-tertiary);
+    font-weight: var(--weight-medium);
+    margin-bottom: var(--space-1);
+    display: block;
+}
+
+.nasiya-payment-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--font-xs);
+    color: var(--success-600);
+    padding: 2px 0;
+}
+
+[data-theme="dark"] .nasiya-payment-item {
+    color: var(--success-500);
+}
+
+.nasiya-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-8);
+    color: var(--text-tertiary);
+    font-size: var(--font-sm);
+}
+
+@media (max-width: 900px) {
+    .nasiya-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .nasiya-content {
+        flex-direction: column;
+    }
+
+    .nasiya-list-hidden {
+        display: none;
+    }
+
+    .nasiya-back-btn {
+        display: flex;
+    }
+}
